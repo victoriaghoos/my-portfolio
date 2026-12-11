@@ -1,3 +1,5 @@
+@use '../typography' as *;
+
 $cosmos-dark: #010208;
 $book-gold: #c5a059;
 $night-space: #0f1020;
@@ -76,18 +78,14 @@ $night-glow: #f0abfc;
       margin-bottom: 20px;
 
       .section-title {
-        font-size: 3.8rem;
-        color: #fff;
+        @include section-title;
         margin-bottom: 10px;
-        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       }
 
       .section-subtitle {
-        font-size: 1.1rem;
-        color: rgba(255, 255, 255, 0.9);
-        font-weight: 500;
-        letter-spacing: 3px;
-        text-transform: uppercase;
+        @include label;
+        font-size: 0.95rem;
+        color: $label-gold;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
       }
     }
@@ -204,7 +202,10 @@ $night-glow: #f0abfc;
 
     h3 {
       color: #fff;
-      font-size: 1.6rem;
+      font-family: $font-display;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.5rem;
       margin: 0 0 5px 0;
       transition: color 0.3s ease;
       text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
