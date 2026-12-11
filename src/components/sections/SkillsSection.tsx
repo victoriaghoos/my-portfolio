@@ -254,7 +254,6 @@ const SkillsSection = ({ id }: { id: string }) => {
           <motion.h2 id={`${id}-title`} className="main-title" variants={itemVariants}>
             {t('skills')}
           </motion.h2>
-          <motion.div className="title-underline" variants={itemVariants} />
         </header>
 
         <div className="skills-grid">

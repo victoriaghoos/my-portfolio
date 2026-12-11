@@ -1,3 +1,5 @@
+@use '../typography' as *;
+
 $space-black: #05020a;
 $sakura-glow: #ff00cc;
 $sakura-bright: #ffb7c5;
@@ -163,32 +165,8 @@ $cosmic-purple: #2a003d;
     }
 
     .main-title {
-      font-size: clamp(2.5rem, 6vh, 3.5rem);
-      font-weight: 900;
-      color: white; // fallback for browsers without background-clip: text support
-      text-transform: uppercase;
-      letter-spacing: 2px;
+      @include section-title;
       margin: 0;
-      background: linear-gradient(to bottom, #ffffff 0%, $sakura-bright 60%, $sakura-glow 100%);
-      filter: drop-shadow(0 0 30px rgba($sakura-glow, 0.4));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-
-      @media (max-width: 600px) {
-        font-size: 2.2rem;
-      }
-    }
-
-    .title-underline {
-      width: 120px;
-      height: 3px;
-      background: $sakura-glow;
-      margin: 10px auto 0;
-      border-radius: 10px;
-      box-shadow: 0 0 20px $sakura-glow;
-      transform-origin: center;
-      animation: neon-pulse 3s infinite alternate ease-in-out;
     }
   }
 
@@ -278,13 +256,10 @@ $cosmic-purple: #2a003d;
 
       // ── Title ──────────────────────────────────────────────────────────────
       h3 {
+        @include label(0.15em);
         color: var(--accent, white);
         font-size: clamp(0.75rem, 1.2vw, 0.9rem);
         margin: 0;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        text-shadow: 0 0 14px color-mix(in srgb, var(--accent, #{$sakura-glow}) 70%, transparent);
         text-align: center;
       }
 
@@ -340,23 +315,5 @@ $cosmic-purple: #2a003d;
   @media (max-height: 700px) and (max-width: 1024px) {
     justify-content: flex-start;
     padding-top: 80px;
-  }
-}
-
-@keyframes neon-pulse {
-  0% {
-    box-shadow:
-      0 0 10px $sakura-glow,
-      0 0 5px white;
-    opacity: 0.8;
-    transform: scaleX(0.85);
-  }
-  100% {
-    box-shadow:
-      0 0 25px $sakura-glow,
-      0 0 10px white,
-      0 0 5px $sakura-bright;
-    opacity: 1;
-    transform: scaleX(1.05);
   }
 }
