@@ -1,3 +1,5 @@
+@use '../typography' as *;
+
 $projects-pink: #fbcfe8;
 $projects-purple: #a78bfa;
 $white: #ffffff;
@@ -196,33 +198,8 @@ $white: #ffffff;
     }
 
     .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      position: relative;
-      display: inline-block;
-
-      .title-glow {
-        background: linear-gradient(135deg, $projects-pink 30%, $projects-purple 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow:
-          0 0 20px rgba(251, 207, 232, 0.2),
-          0 0 40px rgba(167, 139, 250, 0.1);
-        position: relative;
-      }
-    }
-
-    .title-underline {
-      width: 120px;
-      height: 3px;
-      background: linear-gradient(135deg, $projects-pink 30%, $projects-purple 100%);
-      margin: 10px auto 0;
-      border-radius: 10px;
-      box-shadow: 0 0 20px $projects-pink;
-      transform-origin: center;
-      animation: neon-pulse-projects 3s infinite alternate ease-in-out;
+      @include section-title;
+      margin-bottom: 1rem;
     }
   }
 
@@ -336,8 +313,10 @@ $white: #ffffff;
 
     .project-name {
       color: #fff;
-      font-size: 1.4rem;
-      font-weight: 800;
+      font-family: $font-display;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       margin: 4px 0;
       white-space: nowrap;
       overflow: hidden;
@@ -516,24 +495,6 @@ $white: #ffffff;
     }
     100% {
       height: 5px;
-    }
-  }
-
-  @keyframes neon-pulse-projects {
-    0% {
-      box-shadow:
-        0 0 10px $projects-pink,
-        0 0 5px $white;
-      opacity: 0.8;
-      transform: scaleX(0.9);
-    }
-    100% {
-      box-shadow:
-        0 0 25px $projects-pink,
-        0 0 10px $white,
-        0 0 5px $projects-purple;
-      opacity: 1;
-      transform: scaleX(1.1);
     }
   }
 

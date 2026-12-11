@@ -243,10 +243,7 @@ const ProjectsSection = ({ id }: { id: string }) => {
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <h2 className="section-title">
-          <span className="title-glow">{t('projects')}</span>
-        </h2>
-        <div className="title-underline"></div>
+        <h2 className="section-title">{t('projects')}</h2>
       </motion.div>
 
       <div className="section-content">
