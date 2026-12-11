@@ -205,10 +205,7 @@ const AboutSection = ({ id }: { id: string }) => {
           animate={isVisible ? 'visible' : 'hidden'}
         >
           <motion.div className="section-header" variants={textVariants}>
-            <h2 className="section-title">
-              <span className="title-glow">{t('about.title')}</span>
-            </h2>
-            <div className="title-underline"></div>
+            <h2 className="section-title">{t('about.title')}</h2>
           </motion.div>
 
           <div className="about-grid">
