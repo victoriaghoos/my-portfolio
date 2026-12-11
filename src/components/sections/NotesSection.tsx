@@ -28,7 +28,6 @@ const NotesSection = ({ id }: { id: string }) => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <h2 className="notes-title">{t('notes.title')}</h2>
-          <div className="notes-underline" />
           <p className="notes-subtitle">{t('notes.subtitle')}</p>
         </motion.div>
 

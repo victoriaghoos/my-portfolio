@@ -1,4 +1,5 @@
 @use '../notesTheme' as *;
+@use '../typography' as *;
 
 .notes-section {
   scroll-snap-align: start;
@@ -55,24 +56,15 @@
     text-align: center;
 
     .notes-title {
-      @include notes-gradient-text;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
+      @include section-title;
       margin: 0 0 0.5rem;
-      filter: drop-shadow(0 0 12px rgba($notes-purple, 0.5));
-    }
-
-    .notes-underline {
-      @include notes-title-underline;
     }
 
     .notes-subtitle {
-      margin: 1.5rem 0 0;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: clamp(0.85rem, 1.2vw, 1.05rem);
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      @include label;
+      margin: 1.25rem 0 0;
+      color: $label-gold;
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
     }
   }
 

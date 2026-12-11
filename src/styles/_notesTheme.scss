@@ -104,7 +104,7 @@ $notes-type-colors: (
   }
 }
 
-// Same neon underline as the About / Skills / Projects titles, in the Notes colours.
+// Neon underline under the titles of the notes pages.
 @mixin notes-title-underline($width: 120px, $centered: true) {
   width: $width;
   height: 3px;
