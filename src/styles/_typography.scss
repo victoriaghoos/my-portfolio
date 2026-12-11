@@ -1,0 +1,34 @@
+// One type system for the whole cosmos, taken from the resume book:
+// Cinzel for titles and labels, Poppins for running text.
+// Cinzel has no Japanese glyphs, so Japanese titles fall back to a Mincho serif.
+
+$font-display: 'Cinzel', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', Georgia, serif;
+$font-body: 'Poppins', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
+
+$title-gold: #f3d68c;
+$label-gold: #c5a059;
+
+// Section titles (About, Skills, Projects, Notes, Contact): one solid colour, no glow, no underline.
+// The dark shadow only keeps the title readable over busy backgrounds such as the sakura trees.
+// Margins stay with each section, because their layouts differ.
+@mixin section-title {
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: $title-gold;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+// Small spaced capitals, like SOFTWARE ENGINEERING on the book cover
+@mixin label($spacing: 0.3em) {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
