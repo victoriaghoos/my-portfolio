@@ -3,3 +3,13 @@
 
 /hdri/*
   Cache-Control: public, max-age=2592000
+
+# The notes stay online for the course but are kept out of Google
+/notes
+  X-Robots-Tag: noindex
+
+/notes/*
+  X-Robots-Tag: noindex
+
+/notes-media/*
+  X-Robots-Tag: noindex
