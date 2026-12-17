@@ -1,6 +1,7 @@
 import './App.css';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
+import CanonicalLink from './components/CanonicalLink';
 
 // The intro is switched off for now (see INTRO_DISABLED_UNTIL), so it shouldn't weigh down the
 // first download for everyone: it's lazy-loaded like the other pages
@@ -20,6 +21,7 @@ const showIntro = () =>
 function App() {
   return (
     <Router>
+      <CanonicalLink introShown={showIntro()} />
       <div className="App">
         <Routes>
           <Route
